@@ -6,3 +6,5 @@ set(CMAKE_CXX_STANDARD 20)
 add_executable(Data_Structures_C_plus_plus_CodeBeauty main.cpp
         Arrays/Arrays.cpp)
 add_executable(Arrays Arrays/Arrays.cpp)
+add_executable(LinkedList LinkedLists/LinkedList1.cpp)
+add_executable(OOPrecap OOPrecap/OOPrecap.cpp)
