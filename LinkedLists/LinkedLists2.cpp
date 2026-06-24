@@ -28,7 +28,40 @@ void insertAtTheFront(Node**head, int newValue){
     }
 }
 
+void insertAtTheEnd(Node** head, int newValue) {
+    //1. Prepare a new node
+    Node* newNode = new Node();
+    newNode -> Value = newValue;
+    newNode -> Next = NULL;
+    //2. If linked list is empty, newNode will be a head node
+    if (*head == NULL) {
+        *head == newNode;
+        return;
+    }
 
+    //3. Find the last node
+    Node* last = *head;
+    while (last->Next!=NULL) {
+        last = last->Next;
+    }
+
+    //4. Insert newNode after last node (at the end)
+    last->Next = newNode;
+}
+
+void insertAfter(Node* previous, int newValue) {
+    //1. Check if previous node is NULL
+    if (previous == NULL) {
+        cout << "Previous can not be null";
+        return;
+    }
+    //2. Prepare a newNode
+    Node* newNode = new Node();
+    newNode -> Value = newValue;
+    //3. Insert newNode after previous
+    newNode -> Next = previous -> Next;
+    previous -> Next = newNode;
+}
 
 int main() {
     //initializing
@@ -47,5 +80,12 @@ int main() {
 
     insertAtTheFront(&head, -1); //head address
 
+    printList(head);
+
+    insertAtTheEnd(&head, 4);
+    insertAtTheEnd(&head, 5);
+    printList(head);
+
+    insertAfter(third, 10);
     printList(head);
 }
